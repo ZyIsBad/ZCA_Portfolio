@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZCA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/2d93e62b4c.js" crossorigin="anonymous"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#ec4899',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-darker dark:text-slate-100 transition-colors duration-300 overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob dark:bg-primary/10"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-secondary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000 dark:bg-secondary/10"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-purple-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000 dark:bg-purple-500/10"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass mx-4 mt-4 rounded-2xl px-6 py-4 max-w-7xl mx-auto flex justify-between items-center shadow-lg">
+            <a href="#" class="text-2xl font-display font-bold tracking-tighter hover-trigger">
+                ZCA<span class="text-primary">.</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-sm font-medium hover:text-primary transition-colors hover-trigger">Home</a>
+                <a href="#about" class="text-sm font-medium hover:text-primary transition-colors hover-trigger">About</a>
+                <a href="#creations" class="text-sm font-medium hover:text-primary transition-colors hover-trigger">Creations</a>
+                <a href="#contact" class="text-sm font-medium hover:text-primary transition-colors hover-trigger">Contact</a>
+                
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors hover-trigger">
+                    <i class="fas fa-moon dark:hidden text-slate-700"></i>
+                    <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl hover-trigger" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white dark:bg-darker z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center gap-8 md:hidden">
+            <button id="close-menu" class="absolute top-8 right-8 text-3xl hover-trigger">
+                <i class="fas fa-times"></i>
+            </button>
+            <a href="#home" class="text-2xl font-display font-bold mobile-link">Home</a>
+            <a href="#about" class="text-2xl font-display font-bold mobile-link">About</a>
+            <a href="#creations" class="text-2xl font-display font-bold mobile-link">Creations</a>
+            <a href="#contact" class="text-2xl font-display font-bold mobile-link">Contact</a>
+            <button id="mobile-theme-toggle" class="mt-4 text-3xl hover-trigger">
+                <i class="fas fa-moon dark:hidden"></i>
+                <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative pt-20">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1 text-center md:text-left reveal">
+                <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-primary/10 text-primary dark:bg-primary/20 text-sm font-semibold tracking-wide uppercase">
+                    Available for Freelance
+                </div>
+                <h1 class="text-5xl md:text-7xl font-display font-bold leading-tight mb-6">
+                    Crafting Digital <br>
+                    <span class="text-gradient">Experiences</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-8 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                    Hi, I'm <span class="font-semibold text-slate-900 dark:text-white">Zeus Christian Aggabao</span>. A creative developer passionate about building immersive web applications with modern technologies.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#creations" class="px-8 py-4 bg-primary text-white rounded-full font-semibold hover:bg-indigo-600 transition-all transform hover:scale-105 shadow-lg shadow-indigo-500/30 hover-trigger">
+                        View Work
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border-2 border-slate-200 dark:border-slate-700 rounded-full font-semibold hover:border-primary hover:text-primary transition-all hover-trigger">
+                        Contact Me
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex gap-6 justify-center md:justify-start text-slate-400">
+                    <a href="https://github.com/ZyIsBad" target="_blank" class="hover:text-primary transition-colors text-2xl hover-trigger"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/zeus-christian-aggabao-98b58a36b/" target="_blank" class="hover:text-primary transition-colors text-2xl hover-trigger"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://x.com/zechris28" target="_blank" class="hover:text-primary transition-colors text-2xl hover-trigger"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="order-1 md:order-2 flex justify-center reveal delay-200">
+                <div class="relative w-72 h-72 md:w-96 md:h-96 animate-float">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-full blur-2xl opacity-30 animate-pulse"></div>
+                    <img src="img/ZeusProfilePic.jpg" 
+                         alt="Zeus Christian Aggabao" 
+                         class="relative w-full h-full object-cover rounded-full border-4 border-white dark:border-slate-800 shadow-2xl z-10 grayscale hover:grayscale-0 transition-all duration-500">
+                    
+                    <!-- Floating Badges -->
+                    <div class="absolute -right-4 top-10 bg-white dark:bg-slate-800 p-3 rounded-xl shadow-xl z-20 animate-bounce" style="animation-duration: 3s;">
+                        <i class="fas fa-code text-primary text-xl"></i>
+                    </div>
+                    <div class="absolute -left-4 bottom-10 bg-white dark:bg-slate-800 p-3 rounded-xl shadow-xl z-20 animate-bounce" style="animation-duration: 4s;">
+                        <i class="fas fa-palette text-secondary text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-slate-400 hover:text-primary transition-colors hover-trigger">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-bold text-primary uppercase tracking-widest mb-2">About Me</h2>
+                <h3 class="text-4xl md:text-5xl font-display font-bold">Skills & Expertise</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-20 reveal">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-2xl opacity-20 blur-lg"></div>
+                    <img src="img/zteaching.jpg" 
+                         alt="Workspace" 
+                         class="relative rounded-2xl shadow-2xl w-full object-cover h-[400px]">
+                </div>
+                <div class="space-y-6">
+                    <h4 class="text-2xl font-display font-bold">I build value through design and code.</h4>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        With my experience in web development, I specialize in building responsive, user-focused applications that deliver both functionality and an excellent user experience. I combine technical expertise with creative problem-solving to craft digital products that are not only visually appealing but also perform efficiently across different devices.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        My current focus is within the React ecosystem, where I enjoy exploring the possibilities of modern web development using technologies such as Next.js, modern CSS, and Figma for web design. I am passionate about creating scalable, maintainable, and visually engaging web applications that provide real value to users.
+                    </p>
+
+                    <!--
+                    <div class="flex gap-4 pt-4">
+                        <div class="text-center">
+                            <span class="block text-3xl font-bold text-primary">3+</span>
+                            <span class="text-sm text-slate-500">Years Exp.</span>
+                        </div>
+                        <div class="w-px bg-slate-200 dark:bg-slate-700"></div>
+                        <div class="text-center">
+                            <span class="block text-3xl font-bold text-primary">10+</span>
+                            <span class="text-sm text-slate-500">Projects</span>
+                        </div>
+                        <div class="w-px bg-slate-200 dark:bg-slate-700"></div>
+                        <div class="text-center">
+                            <span class="block text-3xl font-bold text-primary">5</span>
+                            <span class="text-sm text-slate-500">Clients</span>
+                        </div>
+                    </div>
+                    -->
+                </div>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                <!-- Skill 1 -->
+                <div class="group p-8 rounded-3xl bg-white dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 shadow-lg hover:shadow-primary/20 hover-trigger">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Frontend Architecture</h4>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                        Building scalable component systems with React, TypeScript, and Tailwind CSS. Focused on performance and accessibility.
+                    </p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="group p-8 rounded-3xl bg-white dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 hover:border-secondary/50 transition-all duration-300 hover:-translate-y-2 shadow-lg hover:shadow-secondary/20 hover-trigger">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center text-pink-600 dark:text-pink-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Responsive Design</h4>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                        Creating fluid layouts that work perfectly on any device. Mobile-first approach with attention to micro-interactions.
+                    </p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="group p-8 rounded-3xl bg-white dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 hover:border-purple-500/50 transition-all duration-300 hover:-translate-y-2 shadow-lg hover:shadow-purple-500/20 hover-trigger">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Interactive UI</h4>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                        Bringing designs to life with GSAP, Framer Motion, and WebGL. Creating memorable user experiences through animation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creations Section -->
+    <section id="creations" class="py-24 bg-slate-100 dark:bg-slate-900/50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div>
+                    <h2 class="text-sm font-bold text-primary uppercase tracking-widest mb-2">Portfolio</h2>
+                    <h3 class="text-4xl md:text-5xl font-display font-bold">Featured Creations</h3>
+                </div>
+                <a href="https://github.com/ZyIsBad" target="_blank" class="hidden md:flex items-center gap-2 text-primary font-semibold hover:gap-4 transition-all mt-4 md:mt-0 hover-trigger">
+                    View Github <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <article class="group relative rounded-3xl overflow-hidden bg-white dark:bg-slate-800 shadow-xl hover-trigger reveal">
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-slate-900/0 transition-colors z-10"></div>
+                        <img src="img/coming soon.jpg" 
+                             alt="E-commerce Project" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 text-xs font-semibold bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-full">React</span>
+                            <span class="px-3 py-1 text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full">Node.js</span>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-2 group-hover:text-primary transition-colors">Creation 1</h4>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">
+                            A premium e-commerce platform featuring real-time inventory, Stripe payments, and a headless CMS architecture.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-sm font-bold text-primary hover:underline">
+                            View Case Study <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="group relative rounded-3xl overflow-hidden bg-white dark:bg-slate-800 shadow-xl hover-trigger reveal delay-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-slate-900/0 transition-colors z-10"></div>
+                        <img src="img/coming soon.jpg" 
+                             alt="Social Media App" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 text-xs font-semibold bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 rounded-full">Next.js</span>
+                            <span class="px-3 py-1 text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full">Firebase</span>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-2 group-hover:text-primary transition-colors">Creation 2</h4>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">
+                            Real-time social networking app with chat functionality, story features, and advanced notification systems.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-sm font-bold text-primary hover:underline">
+                            View Case Study <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="group relative rounded-3xl overflow-hidden bg-white dark:bg-slate-800 shadow-xl hover-trigger reveal delay-200">
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-slate-900/0 transition-colors z-10"></div>
+                        <img src="img/coming soon.jpg" 
+                             alt="Analytics Dashboard" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-3 py-1 text-xs font-semibold bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full">Vue.js</span>
+                            <span class="px-3 py-1 text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full">D3.js</span>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-2 group-hover:text-primary transition-colors">Creation 3</h4>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">
+                            Interactive analytics dashboard visualizing complex datasets with dynamic charts and exportable reports.
+                        </p>
+                        <a href="https://zyisbad.github.io/Premium_Calculator/" target="_blank" class="inline-flex items-center text-sm font-bold text-primary hover:underline">
+                            View Case Study <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="mt-12 text-center md:hidden">
+                <a href="#" class="inline-flex items-center gap-2 text-primary font-semibold hover:gap-4 transition-all hover-trigger">
+                    View Github <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto glass rounded-3xl p-8 md:p-12 shadow-2xl reveal">
+                <div class="text-center mb-12">
+                    <h2 class="text-sm font-bold text-primary uppercase tracking-widest mb-2">Get In Touch</h2>
+                    <h3 class="text-4xl font-display font-bold mb-4">Let's Work Together</h3>
+                    <p class="text-slate-600 dark:text-slate-400">Have a project in mind? Fill out the form below.</p>
+                </div>
+
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="contact-name" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Name</label>
+                            <input id="contact-name" name="user_name" type="text" required 
+                                   class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all hover-trigger"
+                                   placeholder="John Doe">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="contact-email" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Email</label>
+                            <input id="contact-email" name="user_email" type="email" required 
+                                   class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all hover-trigger"
+                                   placeholder="john@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label for="contact-message" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Message</label>
+                        <textarea id="contact-message" name="message" rows="4" required 
+                                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none hover-trigger"
+                                  placeholder="Tell me about your project..."></textarea>
+                    </div>
+
+                    <button type="submit" 
+                            class="w-full py-4 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transform hover:-translate-y-1 transition-all duration-300 hover-trigger">
+                        Send Message <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </form>
+
+                <!-- Success Message (Hidden by default) -->
+                <div id="success-message" class="hidden text-center py-12">
+                    <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500 text-3xl">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-2">Message Sent!</h4>
+                    <p class="text-slate-600 dark:text-slate-400">I'll get back to you as soon as possible.</p>
+                    <button id="reset-form" class="mt-6 text-primary font-semibold hover:underline">Send another</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-12">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h4 class="text-2xl font-display font-bold tracking-tighter">ZCA.</h4>
+                <p class="text-sm text-slate-500 mt-2"> &copy; <script>document.write(new Date().getFullYear())</script> Zeus Christian Aggabao. All rights reserved.</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="https://github.com/ZyIsBad" target="_blank" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary hover:text-white transition-all hover-trigger">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/zeus-christian-aggabao-98b58a36b/" target="_blank" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary hover:text-white transition-all hover-trigger">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.instagram.com/zyaggabao/" target="_blank" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-primary hover:text-white transition-all hover-trigger">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+        (function(){
+        emailjs.init("frHKio2vSR9sVoCku");
+        })();
+    </script>
+</body>
+</html>
